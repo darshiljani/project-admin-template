@@ -17,7 +17,7 @@
 }
 
 a {
-  text-decoration: none;
+  text-decoration: none !important;
   color: inherit;
 }
 
@@ -37,6 +37,9 @@ a {
   width: 50vw
 }
 
+.h-screen {
+  height: 100vh;
+}
 
 .h-screen-no-nav {
   min-height: calc(100vh - 64px)
@@ -77,4 +80,23 @@ a {
 .bg-gradient {
   background: rgb(236,243,158);
   background: linear-gradient(0deg, rgba(236,243,158,1) 30%, rgba(144,169,85,1) 100%);
+}
+
+.bold {
+  font-weight: bold !important;
+}
+
+#side-nav a {
+  color: white;
+  width: 100%;
+  padding-block: 0.5rem;
+}
+
+#side-nav a.active{
+  background-color: white;
+  color: black
+}
+
+#side-nav a:hover {
+  background-color: #fff7;
 }

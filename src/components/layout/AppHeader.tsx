@@ -25,7 +25,6 @@ const settings = [
     label: "Account",
     href: "",
   },
-  { label: "Dashboard", href: "" },
 ]
 
 const AppHeader: React.FC = () => {
@@ -49,7 +48,7 @@ const AppHeader: React.FC = () => {
             variant="h6"
             noWrap
             component={RouterLink}
-            to={navigation.dashboard.path}
+            to={navigation.home.path}
             sx={{
               mr: 2,
               display: { xs: "none", md: "flex" },

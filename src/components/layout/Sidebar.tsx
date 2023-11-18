@@ -1,15 +1,21 @@
 import { FC } from "react"
+import useAuth from "@/routes/hooks/useAuth"
 import Collapse from "@mui/material/Collapse"
 import Stack from "@mui/material/Stack"
 import Button from "@mui/material/Button"
+import Link from "@mui/material/Link"
 import { navigation } from "@/config/path"
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft"
 import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight"
-import { Link } from "react-router-dom"
+import { NavLink } from "react-router-dom"
 import { useAtom } from "jotai"
 import { openMenuAtom } from "@/store/localStorageAtoms"
 
 const Sidebar: FC = () => {
+  const hasAuth = useAuth()
+  if (!hasAuth) {
+    return null
+  }
   const [menuOpen, setMenuOpen] = useAtom(openMenuAtom)
 
   const toggleSidebar = () => {
@@ -22,13 +28,18 @@ const Sidebar: FC = () => {
         <Stack
           alignItems="center"
           columnGap={1}
-          p={4}
+          py={4}
           width="15vw"
           position="static"
           className="h-screen-no-nav w-screen-1/4 border"
+          id="side-nav"
           sx={{ backgroundColor: "black", color: "white" }}
         >
-          <Link to={navigation.dashboard.path}>
+          <Link
+            component={NavLink}
+            to={navigation.dashboard.path}
+            textAlign="center"
+          >
             {navigation.dashboard.label}
           </Link>
         </Stack>

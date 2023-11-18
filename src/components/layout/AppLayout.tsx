@@ -1,17 +1,17 @@
 import { FC } from "react"
 import AppHeader from "./AppHeader"
 import Sidebar from "./Sidebar"
-import { Outlet } from "react-router-dom"
-import useAuth from "@/routes/hooks/useAuth"
+import { Outlet, ScrollRestoration } from "react-router-dom"
 
 const AppLayout: FC = () => {
-  const hasAuth = useAuth()
-
   return (
     <div className="min-h-screen max-w-screen m-0 p-0">
+      <ScrollRestoration />
       <AppHeader />
-      {hasAuth && <Sidebar />}
-      <Outlet />
+      <div className="h-screen-no-nav">
+        <Sidebar />
+        <Outlet />
+      </div>
     </div>
   )
 }

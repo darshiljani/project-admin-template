@@ -16,6 +16,11 @@ type Navigation = {
 }
 
 export const navigation: Navigation = {
+  home: {
+    path: "/",
+    label: "Home",
+    children: {},
+  },
   dashboard: {
     path: "/dashboard",
     label: "Dashboard",

@@ -11,16 +11,17 @@ import Stack from "@mui/material/Stack"
 import TextField from "@mui/material/TextField"
 import Button from "@mui/material/Button"
 import { setTestLoginData } from "../utils/setTestLogin"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 import useAuth from "@/routes/hooks/useAuth"
 import { navigation } from "@/config/path"
 
 export const SignIn: FC = () => {
-  const hasAuth = useAuth()
+  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+  const hasAuth = useAuth()
 
   if (hasAuth) {
-    navigate(navigation.dashboard.path)
+    navigate(navigation.dashboard.path, {})
   }
 
   const {
@@ -32,8 +33,9 @@ export const SignIn: FC = () => {
   })
 
   const onSubmit: SubmitHandler<SignInCredentialsSchemaType> = (data) => {
+    console.info(data)
     setTestLoginData()
-    navigate(navigation.dashboard.path)
+    navigate(searchParams.get("redirect") ?? navigation.home.path)
   }
 
   return (
