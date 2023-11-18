@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "")
   return {
     plugins: [react(), tsconfigPaths()],
+    appType: "mpa",
     server: {
       hmr: { port: 51740 },
       host: "0.0.0.0",
