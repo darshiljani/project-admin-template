@@ -1,27 +1,70 @@
-# React + TypeScript + Vite
+# React + TypeScript + Vite - Admin Panel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules as a template for creating admin panels.
 
-Currently, two official plugins are available:
+## Prerequisites for running the project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js
+  - See `package.json` for node.js and npm versions
 
-## Expanding the ESLint configuration
+## How to set up the project
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+1. Clone the project
+2. Open project in VS Code
+3. Type following command in terminal :
 
-- Configure the top-level `parserOptions` property like this:
-
-```js
-   parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-   },
+```
+npm i
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Run project in development environment
+
+1. Add `.env.local` in project root. If not available, ask team lead for the file.
+
+2. Type following command in terminal:
+
+```
+npm run dev
+```
+
+## Build for production
+
+Type following command in terminal :
+
+```
+npm run build
+```
+
+## Debugging
+
+\---- _TODO_ \----
+
+## Libraries used in project
+
+#### Project configuration
+
+- vite
+- eslint
+- prettier
+- husky
+- commitlint
+
+#### UI
+
+- Material UI (MUI)
+- MUI X
+
+#### State & API management
+
+- Tanstack Query (React Query)
+- jotai
+- axios
+
+#### Form & schema management
+
+- React Hook Form
+- zod
+
+#### Others
+
+- dayjs
