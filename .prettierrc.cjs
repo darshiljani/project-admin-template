@@ -1,5 +1,4 @@
 module.exports = {
-  bracketSpacing: true,
   singleQuote: false,
   jsxSingleQuote: false,
   semi: false,
